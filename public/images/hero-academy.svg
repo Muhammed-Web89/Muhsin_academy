@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="52%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#FFFBEB"/>
+    </linearGradient>
+    <linearGradient id="archGrad" x1="400" y1="36" x2="400" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="165" y1="108" x2="545" y2="335" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="teacherTile" x1="185" y1="138" x2="405" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="deskGrad" x1="40" y1="388" x2="760" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bookCover" x1="490" y1="336" x2="715" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+    <filter id="miniShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1D4ED8" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Editorial Backdrop -->
+  <rect width="800" height="520" rx="28" fill="url(#bgGrad)"/>
+
+  <!-- Decorative Islamic Pointed Arch Motif -->
+  <path d="M400 34 C475 72 560 142 560 250 L560 400 L240 400 L240 250 C240 142 325 72 400 34 Z" fill="url(#archGrad)" stroke="#2563EB" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M400 62 C462 94 532 154 532 248 L532 390 L268 390 L268 248 C268 154 338 94 400 62 Z" stroke="#0D9488" stroke-opacity="0.15" stroke-width="1.2" stroke-dasharray="5 6"/>
+
+  <!-- Subtle Geometric 8-Point Stars -->
+  <g opacity="0.22" stroke="#D97706" stroke-width="1.5">
+    <rect x="92" y="76" width="22" height="22" rx="3" transform="rotate(0 103 87)"/>
+    <rect x="92" y="76" width="22" height="22" rx="3" transform="rotate(45 103 87)"/>
+    <rect x="676" y="88" width="26" height="26" rx="3" transform="rotate(0 689 101)"/>
+    <rect x="676" y="88" width="26" height="26" rx="3" transform="rotate(45 689 101)"/>
+  </g>
+  <circle cx="144" cy="186" r="5" fill="#2563EB" opacity="0.22"/>
+  <circle cx="654" cy="212" r="7" fill="#0D9488" opacity="0.2"/>
+  <circle cx="718" cy="170" r="4" fill="#D97706" opacity="0.32"/>
+
+  <!-- Study Desk Surface -->
+  <path d="M46 402 C46 392 54 384 64 384 L736 384 C746 384 754 392 754 402 L754 440 C754 452 744 462 732 462 L68 462 C56 462 46 452 46 440 Z" fill="url(#deskGrad)"/>
+  <rect x="46" y="384" width="708" height="10" rx="5" fill="#F8FAFC" opacity="0.85"/>
+
+  <!-- Main Laptop Device (Live Classroom Stage) -->
+  <g filter="url(#softShadow)">
+    <rect x="148" y="96" width="414" height="266" rx="20" fill="#0F172A"/>
+    <rect x="160" y="108" width="390" height="242" rx="13" fill="url(#screenGrad)"/>
+    <!-- Camera Notch -->
+    <circle cx="355" cy="102" r="2.8" fill="#475569"/>
+  </g>
+  <!-- Laptop Base -->
+  <path d="M112 362 L598 362 L616 384 C619 388 616 393 610 393 L100 393 C94 393 91 388 94 384 Z" fill="#94A3B8"/>
+  <rect x="305" y="366" width="100" height="5" rx="2.5" fill="#64748B"/>
+
+  <!-- Inside Laptop: Top Bar -->
+  <rect x="174" y="120" width="362" height="22" rx="6" fill="#1E293B"/>
+  <circle cx="188" cy="131" r="4" fill="#EF4444"/>
+  <rect x="198" y="128" width="36" height="6" rx="3" fill="#E2E8F0" opacity="0.8"/>
+  <rect x="456" y="126" width="32" height="10" rx="5" fill="#2563EB"/>
+  <rect x="494" y="126" width="34" height="10" rx="5" fill="#0D9488"/>
+
+  <!-- Inside Laptop: Main Instructor Video Tile -->
+  <rect x="174" y="150" width="234" height="152" rx="12" fill="url(#teacherTile)"/>
+  <!-- Friendly Abstract Teacher Silhouette -->
+  <circle cx="291" cy="204" r="24" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M248 278 C248 250 267 236 291 236 C315 236 334 250 334 278 L334 302 L248 302 Z" fill="#FFFFFF" opacity="0.88"/>
+  <!-- Speaking Wave Pill -->
+  <rect x="184" y="274" width="62" height="18" rx="9" fill="#0F172A" fill-opacity="0.52"/>
+  <rect x="195" y="281" width="3" height="5" rx="1.5" fill="#2DD4BF"/>
+  <rect x="201" y="278" width="3" height="11" rx="1.5" fill="#2DD4BF"/>
+  <rect x="207" y="280" width="3" height="7" rx="1.5" fill="#2DD4BF"/>
+  <rect x="215" y="281" width="22" height="4" rx="2" fill="#F8FAFC" opacity="0.85"/>
+
+  <!-- Inside Laptop: Right Side Shared Book & Student Tiles -->
+  <rect x="418" y="150" width="118" height="92" rx="12" fill="#F8FAFC"/>
+  <rect x="428" y="160" width="46" height="8" rx="4" fill="#2563EB" opacity="0.8"/>
+  <!-- Abstract Calligraphy Lines (no real letters) -->
+  <rect x="444" y="177" width="82" height="7" rx="3.5" fill="#0F172A" opacity="0.78"/>
+  <rect x="462" y="191" width="64" height="6" rx="3" fill="#0D9488" opacity="0.7"/>
+  <rect x="434" y="205" width="92" height="6" rx="3" fill="#64748B" opacity="0.45"/>
+  <rect x="454" y="219" width="72" height="6" rx="3" fill="#D97706" opacity="0.65"/>
+
+  <!-- Student Mini Video Tiles -->
+  <rect x="418" y="250" width="55" height="52" rx="10" fill="#334155"/>
+  <circle cx="445.5" cy="269" r="9" fill="#93C5FD"/>
+  <path d="M430 296 C430 286 437 281 445.5 281 C454 281 461 286 461 296 Z" fill="#93C5FD" opacity="0.85"/>
+
+  <rect x="481" y="250" width="55" height="52" rx="10" fill="#334155"/>
+  <circle cx="508.5" cy="269" r="9" fill="#5EEAD4"/>
+  <path d="M493 296 C493 286 500 281 508.5 281 C517 281 524 286 524 296 Z" fill="#5EEAD4" opacity="0.85"/>
+  <!-- Raised Hand Gold Badge -->
+  <circle cx="527" cy="259" r="7" fill="#F59E0B"/>
+  <path d="M527 255 L527 262 M524.5 257.5 L527 255 L529.5 257.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inside Laptop: Control Bar -->
+  <rect x="234" y="314" width="242" height="24" rx="12" fill="#1E293B"/>
+  <circle cx="268" cy="326" r="7" fill="#334155"/>
+  <circle cx="294" cy="326" r="7" fill="#334155"/>
+  <circle cx="320" cy="326" r="7" fill="#2563EB"/>
+  <circle cx="346" cy="326" r="7" fill="#0D9488"/>
+  <circle cx="372" cy="326" r="7" fill="#D97706"/>
+  <rect x="396" y="320" width="52" height="12" rx="6" fill="#E11D48"/>
+
+  <!-- Open Illuminated Textbook on Right Desk -->
+  <g filter="url(#softShadow)">
+    <path d="M518 344 C558 332 595 336 618 352 C641 336 678 332 718 344 L728 424 C684 412 645 416 618 432 C591 416 552 412 508 424 Z" fill="url(#bookCover)"/>
+    <path d="M525 338 C562 327 596 332 618 348 C640 332 674 327 711 338 L718 412 C678 400 644 405 618 421 C592 405 558 400 518 412 Z" fill="#FFFFFF"/>
+    <line x1="618" y1="348" x2="618" y2="421" stroke="#CBD5E1" stroke-width="2"/>
+    <!-- Left Page Lines -->
+    <rect x="542" y="354" width="58" height="5" rx="2.5" fill="#2563EB" opacity="0.45"/>
+    <rect x="540" y="367" width="60" height="4" rx="2" fill="#94A3B8" opacity="0.5"/>
+    <rect x="545" y="378" width="55" height="4" rx="2" fill="#94A3B8" opacity="0.45"/>
+    <rect x="538" y="389" width="62" height="4" rx="2" fill="#0D9488" opacity="0.5"/>
+    <!-- Right Page Ornamental Frame + Lines -->
+    <rect x="634" y="350" width="64" height="50" rx="6" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.5" fill="#FFFBEB"/>
+    <rect x="644" y="362" width="44" height="5" rx="2.5" fill="#D97706" opacity="0.7"/>
+    <rect x="648" y="374" width="36" height="4" rx="2" fill="#64748B" opacity="0.55"/>
+    <rect x="642" y="384" width="48" height="4" rx="2" fill="#2563EB" opacity="0.5"/>
+  </g>
+
+  <!-- Warm Study Cup on Left Desk -->
+  <g filter="url(#miniShadow)">
+    <rect x="76" y="344" width="44" height="46" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <path d="M120 355 C132 355 132 376 120 376" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+    <rect x="82" y="350" width="32" height="8" rx="4" fill="#D97706" opacity="0.35"/>
+    <path d="M90 335 C90 328 96 328 96 321 M104 335 C104 328 110 328 110 321" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Floating Glass Accent Card: Quiz Passed Check -->
+  <g filter="url(#miniShadow)">
+    <rect x="576" y="138" width="154" height="68" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="606" cy="172" r="16" fill="#ECFDF5"/>
+    <path d="M599 172 L604 177 L614 166" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="632" y="160" width="76" height="8" rx="4" fill="#0F172A" opacity="0.8"/>
+    <rect x="632" y="175" width="54" height="6" rx="3" fill="#0D9488" opacity="0.65"/>
+  </g>
+
+  <!-- Floating Glass Accent Card: Recorded Video Progress -->
+  <g filter="url(#miniShadow)">
+    <rect x="52" y="218" width="144" height="72" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <circle cx="80" cy="248" r="14" fill="#EFF6FF"/>
+    <polygon points="76,242 87,248 76,254" fill="#2563EB"/>
+    <rect x="102" y="239" width="74" height="7" rx="3.5" fill="#0F172A" opacity="0.78"/>
+    <rect x="102" y="252" width="50" height="5" rx="2.5" fill="#64748B" opacity="0.5"/>
+    <rect x="66" y="272" width="114" height="6" rx="3" fill="#E2E8F0"/>
+    <rect x="66" y="272" width="84" height="6" rx="3" fill="#2563EB"/>
+  </g>
+</svg>
