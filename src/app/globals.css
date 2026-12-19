@@ -280,3 +280,84 @@ dialog::backdrop {
 .tour-progress-paused {
   animation-play-state: paused !important;
 }
+
+/* ==================== Hero Banner & Editorial Overlays ==================== */
+.hero-banner-scrim {
+  background: linear-gradient(
+    96deg,
+    rgba(9, 15, 30, 0.94) 0%,
+    rgba(11, 22, 46, 0.84) 44%,
+    rgba(13, 36, 56, 0.48) 76%,
+    rgba(9, 15, 30, 0.32) 100%
+  );
+}
+
+[dir="rtl"] .hero-banner-scrim {
+  background: linear-gradient(
+    264deg,
+    rgba(9, 15, 30, 0.94) 0%,
+    rgba(11, 22, 46, 0.84) 44%,
+    rgba(13, 36, 56, 0.48) 76%,
+    rgba(9, 15, 30, 0.32) 100%
+  );
+}
+
+/* Ornate scholarly certificate parchment & geometric border */
+.certificate-paper {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(217, 119, 6, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 86%, rgba(13, 148, 136, 0.08), transparent 42%),
+    linear-gradient(145deg, #fffdf7 0%, #f8fafc 55%, #f0f9ff 100%);
+  color: #0f172a;
+}
+
+[data-theme="dark"] .certificate-paper {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(251, 191, 36, 0.1), transparent 42%),
+    radial-gradient(circle at 88% 86%, rgba(45, 212, 191, 0.09), transparent 44%),
+    linear-gradient(145deg, #131c31 0%, #0f172a 55%, #112233 100%);
+  color: #f8fafc;
+}
+
+/* Accessible ARIA Lesson Tabs (Modern Web Guidance: border-based indicator, zero layout shift) */
+.lesson-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+}
+
+.lesson-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.lesson-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.lesson-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--p-primary);
+  border-radius: 9999px 9999px 0 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .certificate-printable,
+  .certificate-printable * {
+    visibility: visible;
+  }
+  .certificate-printable {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-shadow: none !important;
+  }
+}

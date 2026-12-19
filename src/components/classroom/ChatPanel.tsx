@@ -115,6 +115,8 @@ export function ChatPanel({ messages, onSendMessage, onClose }: ChatPanelProps) 
         style={{ borderColor: 'var(--p-border)' }}
       >
         <input
+          id="classroom-chat-input"
+          name="chatMessage"
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
@@ -130,7 +132,7 @@ export function ChatPanel({ messages, onSendMessage, onClose }: ChatPanelProps) 
         <button
           type="submit"
           disabled={sending || !draft.trim()}
-          aria-label={t.student.homeworkSend}
+          aria-label={t.classroom.chatSendBtn}
           className="px-3.5 py-2 rounded-xl text-xs font-semibold text-white disabled:opacity-50 cursor-pointer shrink-0 inline-flex items-center justify-center"
           style={{ backgroundColor: 'var(--p-primary)' }}
         >
