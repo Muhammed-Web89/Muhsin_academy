@@ -484,6 +484,15 @@ export const en: Dictionary = {
     feedbackPlaceholder: 'Instructor feedback...',
     recordedOverviewTitle: 'Recorded Lessons & PDF Notes',
     pdfBtn: 'PDF',
+    visibilityLabel: 'Student Camera Visibility',
+    visibilityTeacherOnly: 'Teacher Only (Privacy Mode)',
+    visibilityTeacherOnlyDesc:
+      'Students only see the teacher; classmates cannot see each other’s cameras.',
+    visibilityAll: 'Students Can See Each Other',
+    visibilityAllDesc:
+      'Open classroom grid where all students and the teacher can see each other.',
+    visibilityBadgeTeacherOnly: 'Teacher Only',
+    visibilityBadgeAll: 'Everyone Visible',
   },
   admin: {
     title: 'Muhsin Academy · Admin Center',
@@ -593,6 +602,17 @@ export const en: Dictionary = {
     handRaisedToast: 'raised a hand.',
     reconnectingToast: 'Weak connection, reconnecting...',
     reconnectedToast: 'Connection restored.',
+    privacyBadgeTeacherOnly: 'Privacy · Teacher Only',
+    privacyBadgeAll: 'Classroom Grid',
+    privacyStudentBanner:
+      'Privacy mode is active: you only see the instructor, and other students cannot see your camera.',
+    privacyTeacherBanner:
+      'Privacy mode is active: you can see all students, while students only see you.',
+    privacyAllBanner:
+      'Classroom mode: students and instructor can see each other.',
+    privacyHiddenPeersNote:
+      'Other students’ cameras and details are hidden in privacy mode.',
+    privacyHiddenCountPrefix: 'Other students (hidden):',
   },
   lessons: {
     unit1: {

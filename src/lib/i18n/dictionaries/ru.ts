@@ -484,6 +484,15 @@ export const ru: Dictionary = {
     feedbackPlaceholder: 'Комментарий преподавателя...',
     recordedOverviewTitle: 'Записанные уроки и PDF',
     pdfBtn: 'PDF',
+    visibilityLabel: 'Видимость камер студентов',
+    visibilityTeacherOnly: 'Видно только преподавателя',
+    visibilityTeacherOnlyDesc:
+      'Режим приватности: студенты видят только преподавателя и не видят камеры друг друга.',
+    visibilityAll: 'Студенты видят друг друга',
+    visibilityAllDesc:
+      'Обычный режим класса: преподаватель и студенты видят друг друга.',
+    visibilityBadgeTeacherOnly: 'Только учитель',
+    visibilityBadgeAll: 'Видят все',
   },
   admin: {
     title: 'Muhsin Academy · Центр управления',
@@ -593,6 +602,17 @@ export const ru: Dictionary = {
     handRaisedToast: 'поднял(а) руку.',
     reconnectingToast: 'Связь нестабильна, переподключение...',
     reconnectedToast: 'Соединение восстановлено.',
+    privacyBadgeTeacherOnly: 'Приватность · Только учитель',
+    privacyBadgeAll: 'Режим класса',
+    privacyStudentBanner:
+      'Режим приватности: на экране виден только преподаватель; другие студенты не видят вашу камеру.',
+    privacyTeacherBanner:
+      'Режим приватности: вы видите всех студентов, а студенты видят только вас.',
+    privacyAllBanner:
+      'Режим класса: студенты и преподаватель видят друг друга.',
+    privacyHiddenPeersNote:
+      'В режиме приватности камеры и список других студентов скрыты.',
+    privacyHiddenCountPrefix: 'Другие студенты (скрыты):',
   },
   lessons: {
     unit1: {

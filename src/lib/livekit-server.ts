@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { AccessToken, RoomServiceClient } from 'livekit-server-sdk';
+import { StudentVisibility } from './academy-types';
 
 export type ClassroomRole = 'teacher' | 'student';
 
@@ -89,9 +90,11 @@ export function sanitizeRoomSlug(title: string): string {
 export async function createLiveKitRoom({
   title,
   description,
+  studentVisibility = 'all',
 }: {
   title: string;
   description?: string;
+  studentVisibility?: StudentVisibility;
 }): Promise<LiveKitRoomSummary> {
   const client = getRoomServiceClient();
   const roomName = sanitizeRoomSlug(title);
@@ -103,6 +106,7 @@ export async function createLiveKitRoom({
     metadata: JSON.stringify({
       title,
       description: description || 'Muhsin Academy Canlı Sınıfı',
+      studentVisibility,
     }),
   });
 

@@ -484,6 +484,15 @@ export const ar: Dictionary = {
     feedbackPlaceholder: 'ملاحظة المعلم...',
     recordedOverviewTitle: 'الدروس المسجلة ومذكرات PDF',
     pdfBtn: 'PDF',
+    visibilityLabel: 'رؤية كاميرات الطلاب',
+    visibilityTeacherOnly: 'المعلّم فقط (وضع الخصوصية)',
+    visibilityTeacherOnlyDesc:
+      'وضع الخصوصية: يرى الطلاب المعلّم فقط ولا تظهر كاميرات الطلاب لبعضهم البعض.',
+    visibilityAll: 'الطلاب يرون بعضهم البعض',
+    visibilityAllDesc:
+      'وضع الفصل المفتوح: يمكن للطلاب والمعلم رؤية كاميرات الجميع.',
+    visibilityBadgeTeacherOnly: 'المعلّم فقط',
+    visibilityBadgeAll: 'رؤية جماعية',
   },
   admin: {
     title: 'أكاديمية محسن · مركز الإدارة',
@@ -593,6 +602,17 @@ export const ar: Dictionary = {
     handRaisedToast: 'يرفع يده لطلب الكلمة.',
     reconnectingToast: 'الاتصال ضعيف، جارٍ إعادة الاتصال...',
     reconnectedToast: 'تمت استعادة الاتصال.',
+    privacyBadgeTeacherOnly: 'خصوصية · المعلّم فقط',
+    privacyBadgeAll: 'عرض الفصل الجماعي',
+    privacyStudentBanner:
+      'وضع الخصوصية مفعّل: تشاهد المعلّم فقط على الشاشة، ولا يمكن لبقية الطلاب رؤية كاميرتك.',
+    privacyTeacherBanner:
+      'وضع الخصوصية مفعّل: يمكنك رؤية جميع الطلاب، بينما يرى الطلاب المعلّم فقط.',
+    privacyAllBanner:
+      'وضع الفصل الجماعي: يمكن للطلاب والمعلم رؤية بعضهم البعض.',
+    privacyHiddenPeersNote:
+      'بسبب وضع الخصوصية، كاميرات وبيانات بقية الطلاب مخفية.',
+    privacyHiddenCountPrefix: 'بقية الطلاب (مخفيون):',
   },
   lessons: {
     unit1: {

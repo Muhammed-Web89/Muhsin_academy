@@ -359,6 +359,7 @@ function buildSeedData(): DatabaseSchema {
       status: 'live',
       roomId: 'muhsin-seviye-1a-canli',
       roomMode: 'token',
+      studentVisibility: 'teacher_only',
     },
     {
       id: 'sess-2',
@@ -369,6 +370,7 @@ function buildSeedData(): DatabaseSchema {
       status: 'scheduled',
       roomId: 'muhsin-fikih-101-canli',
       roomMode: 'token',
+      studentVisibility: 'all',
     },
   ];
 
@@ -453,7 +455,18 @@ export function readDb(): DatabaseSchema {
   }
 
   const raw = fs.readFileSync(DB_PATH, 'utf8');
-  return JSON.parse(raw) as DatabaseSchema;
+  const parsed = JSON.parse(raw) as DatabaseSchema;
+  if (Array.isArray(parsed.liveSessions)) {
+    for (const sess of parsed.liveSessions) {
+      if (
+        sess.studentVisibility !== 'teacher_only' &&
+        sess.studentVisibility !== 'all'
+      ) {
+        sess.studentVisibility = 'all';
+      }
+    }
+  }
+  return parsed;
 }
 
 /** Mutates and atomically persists the database, returning the callback's value. */

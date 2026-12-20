@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { LiveSessionRecord } from '@/lib/academy-types';
+import { LiveSessionRecord, StudentVisibility } from '@/lib/academy-types';
 import { getSessionUser } from '@/lib/auth';
 import { updateDb } from '@/lib/db';
 import { createLiveKitRoom, getLiveKitConfig } from '@/lib/livekit-server';
@@ -11,6 +11,7 @@ interface CreateLiveSessionBody {
   status?: unknown;
   autoCreateRoom?: unknown;
   roomCode?: unknown;
+  studentVisibility?: unknown;
 }
 
 export async function POST(request: Request) {
@@ -47,6 +48,8 @@ export async function POST(request: Request) {
     body.status === 'live' || body.status === 'ended'
       ? body.status
       : 'scheduled';
+  const studentVisibility: StudentVisibility =
+    body.studentVisibility === 'teacher_only' ? 'teacher_only' : 'all';
 
   if (!title) {
     return NextResponse.json(
@@ -78,7 +81,7 @@ export async function POST(request: Request) {
     }
 
     try {
-      const liveKitRoom = await createLiveKitRoom({ title });
+      const liveKitRoom = await createLiveKitRoom({ title, studentVisibility });
       roomId = liveKitRoom.id;
       roomMode = 'token';
     } catch (err) {
@@ -98,6 +101,7 @@ export async function POST(request: Request) {
       status,
       roomId,
       roomMode,
+      studentVisibility,
     };
     db.liveSessions.unshift(created);
     return created;

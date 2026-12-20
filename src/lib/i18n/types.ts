@@ -355,6 +355,13 @@ export interface Dictionary {
     feedbackPlaceholder: string;
     recordedOverviewTitle: string;
     pdfBtn: string;
+    visibilityLabel: string;
+    visibilityTeacherOnly: string;
+    visibilityTeacherOnlyDesc: string;
+    visibilityAll: string;
+    visibilityAllDesc: string;
+    visibilityBadgeTeacherOnly: string;
+    visibilityBadgeAll: string;
   };
   admin: {
     title: string;
@@ -464,6 +471,13 @@ export interface Dictionary {
     handRaisedToast: string;
     reconnectingToast: string;
     reconnectedToast: string;
+    privacyBadgeTeacherOnly: string;
+    privacyBadgeAll: string;
+    privacyStudentBanner: string;
+    privacyTeacherBanner: string;
+    privacyAllBanner: string;
+    privacyHiddenPeersNote: string;
+    privacyHiddenCountPrefix: string;
   };
   lessons: Record<'unit1' | 'unit2' | 'unit3' | 'fiqh' | 'siyer', LessonTranslation>;
 }

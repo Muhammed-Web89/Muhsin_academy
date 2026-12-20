@@ -486,6 +486,15 @@ export const tr: Dictionary = {
     feedbackPlaceholder: 'Eğitmen geri bildirimi...',
     recordedOverviewTitle: 'Kayıtlı Ders İçerikleri & PDF Notları',
     pdfBtn: 'PDF',
+    visibilityLabel: 'Öğrenci Kamera Görünürlüğü',
+    visibilityTeacherOnly: 'Sadece Hoca Görünsün',
+    visibilityTeacherOnlyDesc:
+      'Mahremiyet modu: Öğrenciler yalnızca hocayı görür; diğer öğrencilerin kamerasını göremez.',
+    visibilityAll: 'Öğrenciler Birbirini Görebilsin',
+    visibilityAllDesc:
+      'Sınıf modu: Öğrenciler ve eğitmen birbirinin kamerasını görebilir.',
+    visibilityBadgeTeacherOnly: 'Sadece Hoca',
+    visibilityBadgeAll: 'Herkes Görünür',
   },
   admin: {
     title: 'Muhsin Academy · Yönetim Merkezi',
@@ -595,6 +604,17 @@ export const tr: Dictionary = {
     handRaisedToast: 'söz istiyor.',
     reconnectingToast: 'Bağlantı zayıfladı, yeniden bağlanılıyor...',
     reconnectedToast: 'Bağlantı yeniden sağlandı.',
+    privacyBadgeTeacherOnly: 'Mahremiyet · Sadece Hoca',
+    privacyBadgeAll: 'Sınıf Görünümü',
+    privacyStudentBanner:
+      'Mahremiyet modu aktif: Ekranda yalnızca eğitmeni görürsünüz; diğer öğrenciler kameranızı göremez.',
+    privacyTeacherBanner:
+      'Mahremiyet modu aktif: Siz tüm öğrencileri görebilirsiniz; öğrenciler yalnızca sizi görür.',
+    privacyAllBanner:
+      'Sınıf görünümü: Öğrenciler ve eğitmen birbirini görebilir.',
+    privacyHiddenPeersNote:
+      'Mahremiyet modu nedeniyle diğer öğrencilerin kamera ve bilgileri gizlidir.',
+    privacyHiddenCountPrefix: 'Diğer öğrenciler (gizli):',
   },
   lessons: {
     unit1: {

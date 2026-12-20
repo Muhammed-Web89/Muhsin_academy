@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { ClassroomAccessDenied } from '@/components/classroom/ClassroomAccessDenied';
 import { ClassroomClient } from '@/components/classroom/ClassroomClient';
 import { getSessionUser } from '@/lib/auth';
-import { hasLiveAccess } from '@/lib/db';
+import { hasLiveAccess, readDb } from '@/lib/db';
 
 interface RoomPageProps {
   params: Promise<{ roomId: string }>;
@@ -38,7 +38,15 @@ async function RoomContent({ params, searchParams }: RoomPageProps) {
       : sessionUser.role === 'admin'
         ? '/yonetim-merkezi'
         : '/ogrenci';
-  const lessonTitle = query.title?.trim() || 'Muhsin Academy';
+  const matchedSession = readDb().liveSessions.find(
+    (s) => s.roomId === decodedRoomId
+  );
+  const studentVisibility =
+    matchedSession?.studentVisibility === 'teacher_only'
+      ? 'teacher_only'
+      : 'all';
+  const lessonTitle =
+    query.title?.trim() || matchedSession?.title || 'Muhsin Academy';
 
   return (
     <ClassroomClient
@@ -46,6 +54,7 @@ async function RoomContent({ params, searchParams }: RoomPageProps) {
       initialRole={role}
       mode={mode}
       lessonTitle={lessonTitle}
+      studentVisibility={studentVisibility}
       defaultUserName={sessionUser.name}
       backHref={backHref}
     />

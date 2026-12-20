@@ -1,10 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Check, Copy, MessageSquare, Users } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  Copy,
+  MessageSquare,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { LanguageSwitcher } from '@/components/academy/LanguageSwitcher';
 import { ThemeToggle } from '@/components/academy/ThemeToggle';
 import { useI18n } from '@/components/providers/LanguageProvider';
+import { StudentVisibility } from '@/lib/academy-types';
 import { ClassroomRoomStatus } from './livekit-types';
 
 export type ClassroomSidePanel = 'none' | 'participants' | 'chat' | 'book';
@@ -14,6 +22,7 @@ interface ClassroomHeaderProps {
   lessonTitle: string;
   mode: 'token' | 'code';
   roomStatus: ClassroomRoomStatus;
+  studentVisibility?: StudentVisibility;
   peersCount: number;
   messagesCount: number;
   activePanel: ClassroomSidePanel;
@@ -37,6 +46,7 @@ export function ClassroomHeader({
   lessonTitle,
   mode,
   roomStatus,
+  studentVisibility = 'all',
   peersCount,
   messagesCount,
   activePanel,
@@ -125,6 +135,31 @@ export function ClassroomHeader({
             style={{ backgroundColor: stateBadge.color }}
           />
           {stateBadge.label}
+        </span>
+
+        <span
+          className="hidden lg:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold shrink-0"
+          style={{
+            backgroundColor:
+              studentVisibility === 'teacher_only'
+                ? 'var(--p-secondary-soft)'
+                : 'var(--p-primary-soft)',
+            color:
+              studentVisibility === 'teacher_only'
+                ? 'var(--p-secondary)'
+                : 'var(--p-primary-text)',
+          }}
+        >
+          {studentVisibility === 'teacher_only' ? (
+            <ShieldCheck className="w-3.5 h-3.5" />
+          ) : (
+            <Users className="w-3.5 h-3.5" />
+          )}
+          <span>
+            {studentVisibility === 'teacher_only'
+              ? t.classroom.privacyBadgeTeacherOnly
+              : t.classroom.privacyBadgeAll}
+          </span>
         </span>
 
         <span

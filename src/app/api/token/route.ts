@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
+import { StudentVisibility } from '@/lib/academy-types';
 import { getSessionUser } from '@/lib/auth';
-import { hasLiveAccess } from '@/lib/db';
+import { hasLiveAccess, readDb } from '@/lib/db';
 import {
   ClassroomRole,
   createLiveKitToken,
@@ -65,9 +66,14 @@ export async function POST(request: Request) {
     );
   }
 
-  // Derive LiveKit role strictly from authenticated session, never client input
+  // Derive LiveKit role and room privacy mode strictly from authenticated session & DB
   const classroomRole: ClassroomRole =
     user.role === 'teacher' || user.role === 'admin' ? 'teacher' : 'student';
+  const matchedSession = readDb().liveSessions.find((s) => s.roomId === roomId);
+  const studentVisibility: StudentVisibility =
+    matchedSession?.studentVisibility === 'teacher_only'
+      ? 'teacher_only'
+      : 'all';
 
   try {
     const { token, serverUrl, identity } = await createLiveKitToken({
@@ -82,6 +88,7 @@ export async function POST(request: Request) {
       serverUrl,
       identity,
       classroomRole,
+      studentVisibility,
     });
   } catch (error) {
     const message =

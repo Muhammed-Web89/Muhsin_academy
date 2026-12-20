@@ -5,6 +5,7 @@ import { createLiveKitRoom, getLiveKitConfig } from '@/lib/livekit-server';
 interface CreateRoomBody {
   title?: unknown;
   description?: unknown;
+  studentVisibility?: unknown;
 }
 
 export async function POST(request: Request) {
@@ -53,9 +54,15 @@ export async function POST(request: Request) {
 
   const description =
     typeof body.description === 'string' ? body.description.trim() : undefined;
+  const studentVisibility =
+    body.studentVisibility === 'teacher_only' ? 'teacher_only' : 'all';
 
   try {
-    const room = await createLiveKitRoom({ title, description });
+    const room = await createLiveKitRoom({
+      title,
+      description,
+      studentVisibility,
+    });
     const encodedTitle = encodeURIComponent(title);
 
     return NextResponse.json(

@@ -7,6 +7,7 @@ import {
   MicOff,
   Monitor,
   Search,
+  ShieldCheck,
   UserMinus,
   Video,
   VideoOff,
@@ -18,6 +19,7 @@ import { ClassroomPeer } from './livekit-types';
 interface ParticipantsPanelProps {
   peers: ClassroomPeer[];
   canModerate: boolean;
+  teacherOnlyMode?: boolean;
   onMutePeer: (identity: string) => Promise<void>;
   onRemovePeer: (identity: string) => Promise<void>;
   onClose: () => void;
@@ -176,6 +178,7 @@ function ParticipantRow({
 export function ParticipantsPanel({
   peers,
   canModerate,
+  teacherOnlyMode = false,
   onMutePeer,
   onRemovePeer,
   onClose,
@@ -183,18 +186,26 @@ export function ParticipantsPanel({
   const { locale, t } = useI18n();
   const [query, setQuery] = useState('');
 
+  const hiddenStudentsCount = useMemo(() => {
+    if (!teacherOnlyMode) return 0;
+    return peers.filter((p) => !p.isTeacher && !p.isLocal).length;
+  }, [peers, teacherOnlyMode]);
+
   const filteredPeers = useMemo(() => {
+    const visiblePeers = teacherOnlyMode
+      ? peers.filter((p) => p.isTeacher || p.isLocal)
+      : peers;
     const q = query.trim().toLowerCase();
     const list = q
-      ? peers.filter((p) => p.name.toLowerCase().includes(q))
-      : peers;
+      ? visiblePeers.filter((p) => p.name.toLowerCase().includes(q))
+      : visiblePeers;
     return [...list].sort((a, b) => {
       const aT = a.isTeacher ? 1 : 0;
       const bT = b.isTeacher ? 1 : 0;
       if (aT !== bT) return bT - aT;
       return a.name.localeCompare(b.name, locale);
     });
-  }, [peers, query, locale]);
+  }, [peers, query, locale, teacherOnlyMode]);
 
   return (
     <aside
@@ -246,6 +257,32 @@ export function ParticipantsPanel({
       </div>
 
       <ul className="flex-1 overflow-y-auto p-3 space-y-2">
+        {teacherOnlyMode && (
+          <li
+            className="rounded-xl border p-3 text-xs space-y-1"
+            style={{
+              backgroundColor: 'var(--p-secondary-soft)',
+              borderColor: 'var(--p-secondary)',
+              color: 'var(--p-text)',
+            }}
+          >
+            <div
+              className="flex items-center gap-1.5 font-semibold"
+              style={{ color: 'var(--p-secondary)' }}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{t.classroom.privacyBadgeTeacherOnly}</span>
+            </div>
+            <p className="text-[11px] leading-snug" style={{ color: 'var(--p-muted)' }}>
+              {t.classroom.privacyHiddenPeersNote}
+            </p>
+            {hiddenStudentsCount > 0 && (
+              <p className="text-[11px] font-semibold">
+                {t.classroom.privacyHiddenCountPrefix} {hiddenStudentsCount}
+              </p>
+            )}
+          </li>
+        )}
         {filteredPeers.length === 0 ? (
           <li
             className="text-center text-xs py-8"

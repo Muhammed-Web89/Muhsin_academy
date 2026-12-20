@@ -9,7 +9,9 @@ import {
   Loader2,
   LogOut,
   PlusCircle,
+  ShieldCheck,
   Trash2,
+  Users,
   Video,
 } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/academy/LanguageSwitcher';
@@ -22,6 +24,7 @@ import {
   LessonRecord,
   LiveSessionRecord,
   SafeUser,
+  StudentVisibility,
 } from '@/lib/academy-types';
 import { getLessonLocalized } from '@/lib/i18n';
 
@@ -44,6 +47,8 @@ export function TeacherPortal() {
   const [sessionTitle, setSessionTitle] = useState('');
   const [scheduledAt, setScheduledAt] = useState('20:00');
   const [roomCode, setRoomCode] = useState('');
+  const [studentVisibility, setStudentVisibility] =
+    useState<StudentVisibility>('teacher_only');
   const [autoCreateRoom, setAutoCreateRoom] = useState(false);
   const [creatingSession, setCreatingSession] = useState(false);
 
@@ -121,6 +126,7 @@ export function TeacherPortal() {
           status: 'live',
           autoCreateRoom: autoCreateRoom && !roomCode.trim(),
           roomCode: roomCode.trim() || undefined,
+          studentVisibility,
         }),
       });
       const payload = (await res.json()) as { error?: string };
@@ -144,6 +150,18 @@ export function TeacherPortal() {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
+    });
+    if (res.ok) await loadDashboard();
+  };
+
+  const handleUpdateSessionVisibility = async (
+    id: string,
+    visibility: StudentVisibility
+  ) => {
+    const res = await fetch(`/api/teacher/live-sessions/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ studentVisibility: visibility }),
     });
     if (res.ok) await loadDashboard();
   };
@@ -488,6 +506,95 @@ export function TeacherPortal() {
                 />
               </div>
 
+              {/* Student Camera Visibility Option (Per-Session Privacy Setting) */}
+              <fieldset className="space-y-2">
+                <legend
+                  className="block text-xs font-medium"
+                  style={{ color: 'var(--p-muted)' }}
+                >
+                  {t.teacher.visibilityLabel}
+                </legend>
+                <div
+                  role="radiogroup"
+                  aria-label={t.teacher.visibilityLabel}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+                >
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={studentVisibility === 'teacher_only'}
+                    onClick={() => setStudentVisibility('teacher_only')}
+                    className="rounded-xl border p-2.5 text-start transition cursor-pointer space-y-1"
+                    style={{
+                      backgroundColor:
+                        studentVisibility === 'teacher_only'
+                          ? 'var(--p-secondary-soft)'
+                          : 'var(--p-surface-alt)',
+                      borderColor:
+                        studentVisibility === 'teacher_only'
+                          ? 'var(--p-secondary)'
+                          : 'var(--p-border)',
+                    }}
+                  >
+                    <div
+                      className="flex items-center gap-1.5 text-xs font-bold"
+                      style={{
+                        color:
+                          studentVisibility === 'teacher_only'
+                            ? 'var(--p-secondary)'
+                            : 'var(--p-text)',
+                      }}
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.teacher.visibilityTeacherOnly}</span>
+                    </div>
+                    <p
+                      className="text-[11px] leading-snug"
+                      style={{ color: 'var(--p-muted)' }}
+                    >
+                      {t.teacher.visibilityTeacherOnlyDesc}
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={studentVisibility === 'all'}
+                    onClick={() => setStudentVisibility('all')}
+                    className="rounded-xl border p-2.5 text-start transition cursor-pointer space-y-1"
+                    style={{
+                      backgroundColor:
+                        studentVisibility === 'all'
+                          ? 'var(--p-primary-soft)'
+                          : 'var(--p-surface-alt)',
+                      borderColor:
+                        studentVisibility === 'all'
+                          ? 'var(--p-primary)'
+                          : 'var(--p-border)',
+                    }}
+                  >
+                    <div
+                      className="flex items-center gap-1.5 text-xs font-bold"
+                      style={{
+                        color:
+                          studentVisibility === 'all'
+                            ? 'var(--p-primary-text)'
+                            : 'var(--p-text)',
+                      }}
+                    >
+                      <Users className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.teacher.visibilityAll}</span>
+                    </div>
+                    <p
+                      className="text-[11px] leading-snug"
+                      style={{ color: 'var(--p-muted)' }}
+                    >
+                      {t.teacher.visibilityAllDesc}
+                    </p>
+                  </button>
+                </div>
+              </fieldset>
+
               <div>
                 <label
                   htmlFor="sess-code"
@@ -566,7 +673,35 @@ export function TeacherPortal() {
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <div className="text-sm font-semibold">{sess.title}</div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-sm font-semibold">
+                            {sess.title}
+                          </span>
+                          <span
+                            className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                            style={{
+                              backgroundColor:
+                                sess.studentVisibility === 'teacher_only'
+                                  ? 'var(--p-secondary-soft)'
+                                  : 'var(--p-primary-soft)',
+                              color:
+                                sess.studentVisibility === 'teacher_only'
+                                  ? 'var(--p-secondary)'
+                                  : 'var(--p-primary-text)',
+                            }}
+                          >
+                            {sess.studentVisibility === 'teacher_only' ? (
+                              <ShieldCheck className="w-3 h-3" />
+                            ) : (
+                              <Users className="w-3 h-3" />
+                            )}
+                            <span>
+                              {sess.studentVisibility === 'teacher_only'
+                                ? t.teacher.visibilityBadgeTeacherOnly
+                                : t.teacher.visibilityBadgeAll}
+                            </span>
+                          </span>
+                        </div>
                         <div className="text-xs mt-0.5" style={{ color: 'var(--p-muted)' }}>
                           {sess.scheduledAt} ·{' '}
                           {sess.roomId
@@ -575,7 +710,35 @@ export function TeacherPortal() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <select
+                          aria-label={t.teacher.visibilityLabel}
+                          value={
+                            sess.studentVisibility === 'teacher_only'
+                              ? 'teacher_only'
+                              : 'all'
+                          }
+                          onChange={(e) =>
+                            void handleUpdateSessionVisibility(
+                              sess.id,
+                              e.target.value as StudentVisibility
+                            )
+                          }
+                          className="rounded-lg border px-2 py-1 text-xs font-medium"
+                          style={{
+                            backgroundColor: 'var(--p-surface)',
+                            borderColor: 'var(--p-border)',
+                            color: 'var(--p-text)',
+                          }}
+                        >
+                          <option value="teacher_only">
+                            {t.teacher.visibilityBadgeTeacherOnly}
+                          </option>
+                          <option value="all">
+                            {t.teacher.visibilityBadgeAll}
+                          </option>
+                        </select>
+
                         <select
                           aria-label={t.teacher.scheduleTitle}
                           value={sess.status}

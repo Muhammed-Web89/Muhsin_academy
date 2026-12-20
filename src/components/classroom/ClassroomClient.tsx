@@ -6,12 +6,14 @@ import {
   ConnectionState,
   Participant,
   RemoteParticipant,
+  RemoteTrackPublication,
   Room,
   RoomEvent,
   Track,
 } from 'livekit-client';
 import { ArrowLeft, CheckCircle2, RotateCcw } from 'lucide-react';
 import { useI18n } from '@/components/providers/LanguageProvider';
+import { StudentVisibility } from '@/lib/academy-types';
 import { BookDrawer } from './BookDrawer';
 import { ChatPanel } from './ChatPanel';
 import { ClassroomHeader, ClassroomSidePanel } from './ClassroomHeader';
@@ -32,6 +34,7 @@ interface ClassroomClientProps {
   initialRole: 'teacher' | 'student';
   mode: 'token' | 'code';
   lessonTitle: string;
+  studentVisibility?: StudentVisibility;
   defaultUserName?: string;
   backHref?: string;
 }
@@ -70,6 +73,7 @@ export function ClassroomClient({
   initialRole,
   mode,
   lessonTitle,
+  studentVisibility = 'all',
   defaultUserName = '',
   backHref = '/ogrenci',
 }: ClassroomClientProps) {
@@ -78,6 +82,16 @@ export function ClassroomClient({
   const localLeaveRef = useRef(false);
   const handRaisedMapRef = useRef<Map<string, boolean>>(new Map());
   const localRoleIsTeacherRef = useRef(initialRole === 'teacher');
+
+  const [effectiveVisibility, setEffectiveVisibility] =
+    useState<StudentVisibility>(studentVisibility);
+  const restrictPeerVideos =
+    initialRole === 'student' && effectiveVisibility === 'teacher_only';
+  const restrictPeerVideosRef = useRef(restrictPeerVideos);
+
+  useEffect(() => {
+    restrictPeerVideosRef.current = restrictPeerVideos;
+  }, [restrictPeerVideos]);
 
   const [isConnected, setIsConnected] = useState(false);
   const [roomStatus, setRoomStatus] =
@@ -137,13 +151,22 @@ export function ClassroomClient({
       const micPub = p.getTrackPublication(Track.Source.Microphone);
       const screenPub = p.getTrackPublication(Track.Source.ScreenShare);
 
-      const videoTrack = camPub?.track ?? null;
-      const audioTrack = micPub?.track ?? null;
-      const screenShareTrack = screenPub?.track ?? null;
+      const hideRemoteVideo =
+        restrictPeerVideosRef.current && !isLocal && !isTeacher;
 
-      const isVideoEnabled = Boolean(videoTrack && !camPub?.isMuted);
+      const videoTrack = hideRemoteVideo ? null : (camPub?.track ?? null);
+      const audioTrack = micPub?.track ?? null;
+      const screenShareTrack = hideRemoteVideo
+        ? null
+        : (screenPub?.track ?? null);
+
+      const isVideoEnabled = hideRemoteVideo
+        ? false
+        : Boolean(videoTrack && !camPub?.isMuted);
       const isAudioEnabled = Boolean(audioTrack && !micPub?.isMuted);
-      const isScreenSharing = Boolean(screenShareTrack && !screenPub?.isMuted);
+      const isScreenSharing = hideRemoteVideo
+        ? false
+        : Boolean(screenShareTrack && !screenPub?.isMuted);
       const raised =
         handRaisedMapRef.current.get(p.identity) ?? Boolean(meta.handRaised);
 
@@ -226,6 +249,7 @@ export function ClassroomClient({
       const data = (await res.json()) as {
         token?: string;
         serverUrl?: string;
+        studentVisibility?: StudentVisibility;
         error?: string;
       };
 
@@ -234,6 +258,17 @@ export function ClassroomClient({
           data.error || 'Sınıfa katılmak için yetki token’ı alınamadı.'
         );
       }
+
+      const resolvedVisibility: StudentVisibility =
+        data.studentVisibility === 'teacher_only'
+          ? 'teacher_only'
+          : data.studentVisibility === 'all'
+            ? 'all'
+            : effectiveVisibility;
+      setEffectiveVisibility(resolvedVisibility);
+      const shouldRestrictPeerVideo =
+        initialRole === 'student' && resolvedVisibility === 'teacher_only';
+      restrictPeerVideosRef.current = shouldRestrictPeerVideo;
 
       if (roomRef.current) {
         await roomRef.current.disconnect();
@@ -245,18 +280,60 @@ export function ClassroomClient({
       });
       roomRef.current = room;
 
+      const isRemoteTeacher = (p: RemoteParticipant): boolean => {
+        const meta = parseMetadata(p.metadata);
+        return meta.role === 'teacher' || meta.role === 'admin';
+      };
+
+      // WebRTC-level enforcement: in teacher_only mode, students NEVER subscribe
+      // to other students' camera or screen-share video tracks (audio stays subscribed).
+      const applyPrivacyForParticipant = (p: RemoteParticipant) => {
+        if (!restrictPeerVideosRef.current) return;
+        const remoteTeacher = isRemoteTeacher(p);
+        for (const pub of p.trackPublications.values()) {
+          const remotePub = pub as RemoteTrackPublication;
+          if (remoteTeacher) {
+            remotePub.setSubscribed(true);
+          } else {
+            const allowAudioOnly =
+              remotePub.source === Track.Source.Microphone;
+            remotePub.setSubscribed(allowAudioOnly);
+          }
+        }
+      };
+
+      const applyPrivacyForRoom = () => {
+        if (!restrictPeerVideosRef.current) return;
+        for (const rp of room.remoteParticipants.values()) {
+          applyPrivacyForParticipant(rp);
+        }
+      };
+
       const refresh = () => syncFromRoom(room);
 
       room.on(RoomEvent.ParticipantConnected, (p: RemoteParticipant) => {
+        applyPrivacyForParticipant(p);
         refresh();
-        pushToast(`${p.name || p.identity} ${t.classroom.peerJoinedToast}`);
+        if (!restrictPeerVideosRef.current || isRemoteTeacher(p)) {
+          pushToast(`${p.name || p.identity} ${t.classroom.peerJoinedToast}`);
+        }
       });
 
       room.on(RoomEvent.ParticipantDisconnected, (p: RemoteParticipant) => {
         handRaisedMapRef.current.delete(p.identity);
         refresh();
-        pushToast(`${p.name || p.identity} ${t.classroom.peerLeftToast}`);
+        if (!restrictPeerVideosRef.current || isRemoteTeacher(p)) {
+          pushToast(`${p.name || p.identity} ${t.classroom.peerLeftToast}`);
+        }
       });
+
+      room.on(
+        RoomEvent.TrackPublished,
+        (_pub: RemoteTrackPublication, p: RemoteParticipant) => {
+          applyPrivacyForParticipant(p);
+          refresh();
+        }
+      );
 
       room.on(RoomEvent.TrackSubscribed, refresh);
       room.on(RoomEvent.TrackUnsubscribed, refresh);
@@ -264,7 +341,10 @@ export function ClassroomClient({
       room.on(RoomEvent.TrackUnmuted, refresh);
       room.on(RoomEvent.LocalTrackPublished, refresh);
       room.on(RoomEvent.LocalTrackUnpublished, refresh);
-      room.on(RoomEvent.ParticipantMetadataChanged, refresh);
+      room.on(RoomEvent.ParticipantMetadataChanged, () => {
+        applyPrivacyForRoom();
+        refresh();
+      });
       room.on(RoomEvent.ActiveSpeakersChanged, refresh);
 
       room.on(RoomEvent.ConnectionStateChanged, (state: ConnectionState) => {
@@ -344,7 +424,10 @@ export function ClassroomClient({
         }
       });
 
-      await room.connect(data.serverUrl, data.token);
+      await room.connect(data.serverUrl, data.token, {
+        autoSubscribe: !shouldRestrictPeerVideo,
+      });
+      applyPrivacyForRoom();
       setIsConnected(true);
       setRoomStatus('connected');
 
@@ -585,6 +668,7 @@ export function ClassroomClient({
         lessonTitle={lessonTitle}
         mode={mode}
         role={initialRole}
+        studentVisibility={effectiveVisibility}
         defaultUserName={defaultUserName}
         backHref={backHref}
         joining={joining}
@@ -616,6 +700,7 @@ export function ClassroomClient({
         lessonTitle={lessonTitle}
         mode={mode}
         roomStatus={roomStatus}
+        studentVisibility={effectiveVisibility}
         peersCount={peers.length}
         messagesCount={messages.length}
         activePanel={activePanel}
@@ -624,7 +709,7 @@ export function ClassroomClient({
 
       <div className="flex-1 min-h-0 flex overflow-hidden relative">
         <main className="flex-1 min-w-0 min-h-0 flex flex-col">
-          <VideoStage peers={peers} />
+          <VideoStage peers={peers} teacherOnlyMode={restrictPeerVideos} />
         </main>
 
         {activePanel !== 'none' && (
@@ -633,6 +718,7 @@ export function ClassroomClient({
               <ParticipantsPanel
                 peers={peers}
                 canModerate={canModerate}
+                teacherOnlyMode={restrictPeerVideos}
                 onMutePeer={handleMuteRemotePeer}
                 onRemovePeer={handleRemoveRemotePeer}
                 onClose={() => setActivePanel('none')}

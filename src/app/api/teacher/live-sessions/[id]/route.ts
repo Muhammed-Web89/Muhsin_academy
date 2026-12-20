@@ -8,6 +8,7 @@ interface UpdateLiveSessionBody {
   roomId?: unknown;
   roomMode?: unknown;
   autoCreateRoom?: unknown;
+  studentVisibility?: unknown;
 }
 
 export async function PATCH(
@@ -73,6 +74,13 @@ export async function PATCH(
       body.status === 'ended'
     ) {
       session.status = body.status;
+    }
+
+    if (
+      body.studentVisibility === 'teacher_only' ||
+      body.studentVisibility === 'all'
+    ) {
+      session.studentVisibility = body.studentVisibility;
     }
 
     if (generatedRoomId) {

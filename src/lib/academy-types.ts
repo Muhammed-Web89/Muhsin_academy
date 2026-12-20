@@ -1,6 +1,7 @@
 export type UserRole = 'student' | 'teacher' | 'admin';
 export type PaymentStatus = 'paid' | 'unpaid' | 'overdue';
 export type PlanId = 'recorded' | 'full';
+export type StudentVisibility = 'all' | 'teacher_only';
 
 export interface PlanInfo {
   id: PlanId;
@@ -76,6 +77,7 @@ export interface LiveSessionRecord {
   status: 'scheduled' | 'live' | 'ended';
   roomId: string;
   roomMode: 'token' | 'code';
+  studentVisibility: StudentVisibility;
 }
 
 export interface HomeworkRecord {

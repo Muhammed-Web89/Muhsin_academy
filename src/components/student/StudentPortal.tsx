@@ -14,7 +14,9 @@ import {
   Lock,
   LogOut,
   Play,
+  ShieldCheck,
   Sparkles,
+  Users,
   Video,
   X,
 } from 'lucide-react';
@@ -381,8 +383,34 @@ export function StudentPortal({
                     </span>
                   </div>
 
-                  <div className="text-xs" style={{ color: 'var(--p-muted)' }}>
-                    {sess.teacherName} · {sess.scheduledAt}
+                  <div className="flex items-center justify-between gap-2 flex-wrap text-xs" style={{ color: 'var(--p-muted)' }}>
+                    <span>
+                      {sess.teacherName} · {sess.scheduledAt}
+                    </span>
+                    <span
+                      className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                      style={{
+                        backgroundColor:
+                          sess.studentVisibility === 'teacher_only'
+                            ? 'var(--p-secondary-soft)'
+                            : 'var(--p-primary-soft)',
+                        color:
+                          sess.studentVisibility === 'teacher_only'
+                            ? 'var(--p-secondary)'
+                            : 'var(--p-primary-text)',
+                      }}
+                    >
+                      {sess.studentVisibility === 'teacher_only' ? (
+                        <ShieldCheck className="w-3 h-3" />
+                      ) : (
+                        <Users className="w-3 h-3" />
+                      )}
+                      <span>
+                        {sess.studentVisibility === 'teacher_only'
+                          ? t.teacher.visibilityBadgeTeacherOnly
+                          : t.teacher.visibilityBadgeAll}
+                      </span>
+                    </span>
                   </div>
 
                   {roomPath && sess.status !== 'ended' ? (

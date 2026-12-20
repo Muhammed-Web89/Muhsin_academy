@@ -484,6 +484,15 @@ export const uz: Dictionary = {
     feedbackPlaceholder: 'Ustoz izohi...',
     recordedOverviewTitle: 'Yozib olingan darslar va PDF fayllar',
     pdfBtn: 'PDF',
+    visibilityLabel: 'Talabalar kamerasi koʻrinishi',
+    visibilityTeacherOnly: 'Faqat ustoz koʻrinsin',
+    visibilityTeacherOnlyDesc:
+      'Maxfiylik rejimi: talabalar faqat ustozni koʻradi, bir-birining kamerasini koʻrmaydi.',
+    visibilityAll: 'Talabalar bir-birini koʻra olsin',
+    visibilityAllDesc:
+      'Sinf rejimi: barcha talabalar va ustoz bir-birini koʻra oladi.',
+    visibilityBadgeTeacherOnly: 'Faqat ustoz',
+    visibilityBadgeAll: 'Hamma koʻrinadi',
   },
   admin: {
     title: 'Muhsin Academy · Boshqaruv markazi',
@@ -593,6 +602,17 @@ export const uz: Dictionary = {
     handRaisedToast: 'soʻz soʻramoqda.',
     reconnectingToast: 'Aloqa susaydi, qayta ulanilmoqda...',
     reconnectedToast: 'Aloqa tiklandi.',
+    privacyBadgeTeacherOnly: 'Maxfiylik · Faqat ustoz',
+    privacyBadgeAll: 'Sinf koʻrinishi',
+    privacyStudentBanner:
+      'Maxfiylik rejimi faol: ekranda faqat ustoz koʻrinadi; boshqa talabalar kamerangizni koʻra olmaydi.',
+    privacyTeacherBanner:
+      'Maxfiylik rejimi faol: siz barcha talabalarni koʻrasiz, talabalar esa faqat sizni koʻradi.',
+    privacyAllBanner:
+      'Sinf rejimi: talabalar va ustoz bir-birini koʻra oladi.',
+    privacyHiddenPeersNote:
+      'Maxfiylik rejimi sababli boshqa talabalarning kamerasi va roʻyxati yashirilgan.',
+    privacyHiddenCountPrefix: 'Boshqa talabalar (yashirin):',
   },
   lessons: {
     unit1: {

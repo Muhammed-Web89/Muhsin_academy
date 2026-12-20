@@ -9,13 +9,16 @@ import {
   Loader2,
   Mic,
   MicOff,
+  ShieldCheck,
   User,
+  Users,
   Video,
   VideoOff,
 } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/academy/LanguageSwitcher';
 import { ThemeToggle } from '@/components/academy/ThemeToggle';
 import { useI18n } from '@/components/providers/LanguageProvider';
+import { StudentVisibility } from '@/lib/academy-types';
 
 export interface PreJoinSubmitPayload {
   userName: string;
@@ -28,6 +31,7 @@ interface PreJoinViewProps {
   lessonTitle: string;
   mode: 'token' | 'code';
   role: 'teacher' | 'student';
+  studentVisibility?: StudentVisibility;
   defaultUserName?: string;
   backHref?: string;
   joining: boolean;
@@ -40,6 +44,7 @@ export function PreJoinView({
   lessonTitle,
   mode,
   role,
+  studentVisibility = 'all',
   defaultUserName = '',
   backHref = '/ogrenci',
   joining,
@@ -365,6 +370,40 @@ export function PreJoinView({
                 autoFocus
                 required
               />
+            </div>
+
+            <div
+              className="rounded-xl border px-3.5 py-2.5 text-xs flex items-start gap-2 leading-relaxed"
+              style={{
+                backgroundColor:
+                  studentVisibility === 'teacher_only'
+                    ? 'var(--p-secondary-soft)'
+                    : 'var(--p-primary-soft)',
+                borderColor:
+                  studentVisibility === 'teacher_only'
+                    ? 'var(--p-secondary)'
+                    : 'var(--p-primary)',
+                color: 'var(--p-text)',
+              }}
+            >
+              {studentVisibility === 'teacher_only' ? (
+                <ShieldCheck
+                  className="w-4 h-4 shrink-0 mt-0.5"
+                  style={{ color: 'var(--p-secondary)' }}
+                />
+              ) : (
+                <Users
+                  className="w-4 h-4 shrink-0 mt-0.5"
+                  style={{ color: 'var(--p-primary)' }}
+                />
+              )}
+              <span>
+                {studentVisibility === 'teacher_only'
+                  ? role === 'teacher'
+                    ? t.classroom.privacyTeacherBanner
+                    : t.classroom.privacyStudentBanner
+                  : t.classroom.privacyAllBanner}
+              </span>
             </div>
 
             {error && (
