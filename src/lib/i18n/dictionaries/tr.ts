@@ -103,7 +103,7 @@ export const tr: Dictionary = {
         desc: 'Harici uygulama kurmadan tarayıcıdan canlı sınıfa bağlanın; söz isteyin, hocayla birebir pratik yapın.',
         level: 'Haftalık Canlı',
         lessonsMeta: 'HD WebRTC · Ortak Kitap',
-        image: '/images/live-class-banner.jpg',
+        image: '/images/live-class-group.jpg',
       },
     ],
     certificate: {

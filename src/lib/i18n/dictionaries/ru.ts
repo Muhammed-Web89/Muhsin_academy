@@ -103,7 +103,7 @@ export const ru: Dictionary = {
         desc: 'Вход в живой класс прямо из браузера в один клик — поднимайте руку, читайте с учителем и общайтесь.',
         level: 'Еженедельно Live',
         lessonsMeta: 'HD WebRTC · Общий учебник',
-        image: '/images/live-class-banner.jpg',
+        image: '/images/live-class-group.jpg',
       },
     ],
     certificate: {

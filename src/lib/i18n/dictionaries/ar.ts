@@ -103,7 +103,7 @@ export const ar: Dictionary = {
         desc: 'ادخل الفصل مباشرة عبر المتصفح دون تطبيقات خارجية؛ ارفع يدك وتدرّب على النطق مع معلمك.',
         level: 'بث مباشر أسبوعي',
         lessonsMeta: 'HD WebRTC · كتاب مشترك',
-        image: '/images/live-class-banner.jpg',
+        image: '/images/live-class-group.jpg',
       },
     ],
     certificate: {

@@ -103,7 +103,7 @@ export const uz: Dictionary = {
         desc: 'Brauzerdan bir bosishda jonli sinfga kiring, soʻz soʻrang va ustoz bilan yuzma-yuz mashq qiling.',
         level: 'Haftalik jonli',
         lessonsMeta: 'HD WebRTC · Umumiy kitob',
-        image: '/images/live-class-banner.jpg',
+        image: '/images/live-class-group.jpg',
       },
     ],
     certificate: {

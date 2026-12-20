@@ -103,7 +103,7 @@ export const en: Dictionary = {
         desc: 'Join live browser classrooms in one click with zero installs — raise your hand and practice directly with your teacher.',
         level: 'Weekly Live',
         lessonsMeta: 'HD WebRTC · Shared Book',
-        image: '/images/live-class-banner.jpg',
+        image: '/images/live-class-group.jpg',
       },
     ],
     certificate: {
